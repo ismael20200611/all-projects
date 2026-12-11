@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101027">
+  <title>Nwezhyan | Private Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="grain"></div>
+
+  <main class="page-shell">
+    <section class="login-card">
+      <div class="brand-mark">
+        <span class="brand-icon">✦</span>
+        PRIVATE SPACE
+      </div>
+
+      <div class="lock-orb">✧</div>
+      <p class="eyebrow">A LITTLE SPACE, JUST FOR YOU</p>
+
+      <h1>Welcome <span>back.</span></h1>
+      <p class="subtitle">Sign in to continue to your private space.</p>
+
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <div class="input-wrap">
+          <span class="field-icon">✉</span>
+          <input id="email" type="email"
+            placeholder="Enter your email"
+            autocomplete="username" required>
+        </div>
+
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <span class="field-icon">♢</span>
+          <input id="password" type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password" required>
+          <button class="eye-button" id="togglePassword"
+            type="button" aria-label="Show password">◉</button>
+        </div>
+
+        <div class="feedback" id="feedback" role="alert"></div>
+
+        <button class="login-button" id="loginButton" type="submit">
+          <span class="button-label">Enter my space</span>
+          <span class="button-arrow">↗</span>
+        </button>
+      </form>
+
+      <div class="secure-note">
+        <span class="status-dot"></span>
+        PRIVATE & SECURE ACCESS
+      </div>
+    </section>
+
+    <footer>MADE FOR YOUR MOMENTS ✦</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
