@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>MySpace</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080d19;
+    --card: rgba(19,29,49,.85);
+    --border: rgba(130,160,210,.15);
+    --blue: #448aff;
+    --purple: #9565ff;
+    --white: #f4f7ff;
+    --muted: #8995ad;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+.glow {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: .13;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow.one {
+    background: #286eff;
+    top: -200px;
+    left: -150px;
+}
+
+.glow.two {
+    background: #853dff;
+    right: -200px;
+    bottom: -150px;
+}
+
+/* HEADER */
+
+header {
+    height: 80px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,13,25,.8);
+    backdrop-filter: blur(20px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.brand-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: linear-gradient(135deg,#448aff,#9565ff);
+    box-shadow: 0 5px 25px #448aff55;
+}
+
+.brand span:last-child {
+    color: var(--blue);
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 10px;
+    color: #9aa8c0;
+    letter-spacing: 1.5px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #35d69a;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #35d69a;
+}
+
+/* MAIN */
+
+.container {
+    width: min(1100px,88%);
+    margin: auto;
+}
+
+.hero {
+    padding: 95px 0 70px;
+}
+
+.hero-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.hero-label::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: var(--blue);
+}
+
+h1 {
+    font-size: clamp(40px,6vw,72px);
+    font-weight: 800;
+    letter-spacing: -3px;
+    line-height: 1.15;
+}
+
+h1 span {
+    background: linear-gradient(90deg,#448aff,#a579ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.description {
+    margin-top: 20px;
+    max-width: 500px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.stats {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: 35px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.stat strong {
+    font-size: 25px;
+}
+
+.stat small {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+.divider {
+    height: 38px;
+    width: 1px;
+    background: var(--border);
+}
+
+/* BUTTON GRID */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 22px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.grid-number {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 17px;
+    padding-bottom: 90px;
+}
+
+.card {
+    position: relative;
+    min-height: 155px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: var(--white);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: .3s ease;
+    animation: appear .5s ease both;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    right: -65px;
+    top: -65px;
+    background: var(--accent);
+    filter: blur(65px);
+    opacity: .25;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--accent);
+    box-shadow: 0 15px 40px #0005;
+}
+
+.card:hover::before {
+    opacity: .7;
+}
+
+.card-top, .card-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: var(--accent);
+    background: color-mix(in srgb,var(--accent) 15%,transparent);
+    border: 1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.number {
+    font-size: 10px;
+    color: #71809b;
+    letter-spacing: 1px;
+}
+
+.name {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.arrow {
+    color: var(--accent);
+    font-size: 21px;
+    transition: .3s;
+}
+
+.card:hover .arrow {
+    transform: translate(4px,-4px);
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #77849a;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+footer span {
+    color: var(--blue);
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 0 6%;
+        height: 70px;
+    }
+
+    .container {
+        width: 88%;
+    }
+
+    .hero {
+        padding: 70px 0 55px;
+    }
+
+    h1 {
+        letter-spacing: -2px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 11px;
+    }
+
+    .card {
+        min-height: 135px;
+        padding: 16px;
+    }
+
+    .name {
+        font-size: 12px;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+@media(max-width:350px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<header>
+    <div class="brand">
+        <div class="brand-icon">N</div>
+        <div>MY<span>Projects</span></div>
+    </div>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        Nwezhyan
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-label">PERSONAL LINK CENTER</div>
+
+        <h1>My Digital<br><span>Workspace.</span></h1>
+
+        <p class="description">
+            Everything Operation need, organized in one place.
+            Select a destination to get started.
+        </p>
+
+        <div class="stats">
+            <div class="stat">
+                <strong id="total">20</strong>
+                <small>TOTAL LINKS</small>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="stat">
+                <strong>01</strong>
+                <small>DASHBOARD</small>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <div>
+                <h2>Quick Access</h2>
+                <p>Choose your destination</p>
+            </div>
+
+            <div class="grid-number">01 — 20</div>
+        </div>
+
+        <div class="grid" id="buttonsGrid"></div>
+    </section>
+
+    <footer>
+        <p>MYPROJECTS <span>© 2026</span> — PERSONAL LINK DASHBOARD</p>
+        <p>DESIGNED FOR PRODUCTIVITY</p>
+    </footer>
+
+</main>
+
+<script>
+
+// ========================================
+// EDIT YOUR 20 BUTTONS AND THEIR URLS HERE
+// ========================================
+
+const buttons = [
+    {name:"Button One",url:"https://www.google.com/image$%&kdsf1234",icon:"⌘",color:"#448aff"},
+    {name:"Button Two",url:"https://www.youtube.com/",icon:"⌘",color:"#ff5252"},
+    {name:"Button Three",url:"https://www.facebook.com/",icon:"⌘",color:"#3985ff"},
+    {name:"Button Four",url:"https://www.instagram.com/",icon:"◎",color:"#d66bff"},
+    {name:"Button Five",url:"https://www.github.com/",icon:"⌘",color:"#b5c3db"},
+
+    {name:"Button Six",url:"https://www.google.com/",icon:"✦",color:"#35d6b0"},
+    {name:"Button Seven",url:"https://www.google.com/",icon:"◈",color:"#ffb84d"},
+    {name:"Button Eight",url:"https://www.google.com/",icon:"▣",color:"#a579ff"},
+    {name:"Button Nine",url:"https://www.google.com/",icon:"◉",color:"#38c8ff"},
+    {name:"Button Ten",url:"https://www.google.com/",icon:"◆",color:"#ff729d"},
+
+    {name:"Button Eleven",url:"https://www.google.com/",icon:"✧",color:"#448aff"},
+    {name:"Button Twelve",url:"https://www.google.com/",icon:"◫",color:"#ffb84d"},
+    {name:"Button Thirteen",url:"https://www.google.com/",icon:"⬡",color:"#35d6b0"},
+    {name:"Button Fourteen",url:"https://www.google.com/",icon:"◎",color:"#d66bff"},
+    {name:"Button Fifteen",url:"https://www.google.com/",icon:"◌",color:"#ff729d"},
+
+    {name:"Button Sixteen",url:"https://www.google.com/",icon:"✦",color:"#38c8ff"},
+    {name:"Button Seventeen",url:"https://www.google.com/",icon:"◈",color:"#a579ff"},
+    {name:"Button Eighteen",url:"https://www.google.com/",icon:"▤",color:"#35d6b0"},
+    {name:"Button Nineteen",url:"https://www.google.com/",icon:"◉",color:"#ffb84d"},
+    {name:"Button Twenty",url:"https://www.google.com/",icon:"⌘",color:"#ff729d"}
+];
+
+// ========================================
+// AUTOMATICALLY CREATE ALL 20 BUTTONS
+// ========================================
+
+const grid = document.getElementById("buttonsGrid");
+
+document.getElementById("total").textContent = buttons.length;
+
+if (buttons.length !== 20) {
+    grid.textContent = "Please configure exactly 20 buttons.";
+    console.error("Exactly 20 buttons are required.");
+} else {
+
+    buttons.forEach((button,index) => {
+
+        const card = document.createElement("a");
+
+        card.className = "card";
+        card.style.setProperty("--accent",button.color);
+        card.style.animationDelay = (index * 0.04) + "s";
+
+        try {
+            const destination = new URL(button.url);
+
+            if (!["https:","http:"].includes(destination.protocol)) {
+                throw new Error("Invalid URL");
+            }
+
+            card.href = destination.href;
+            card.target = "_blank";
+            card.rel = "noopener noreferrer";
+
+        } catch(error) {
+            card.removeAttribute("href");
+            card.style.cursor = "not-allowed";
+            card.title = "Invalid URL - please edit this button.";
+        }
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+
+        const icon = document.createElement("span");
+        icon.className = "icon";
+        icon.textContent = button.icon;
+
+        const number = document.createElement("span");
+        number.className = "number";
+        number.textContent = String(index+1).padStart(2,"0");
+
+        top.append(icon,number);
+
+        const bottom = document.createElement("div");
+        bottom.className = "card-bottom";
+
+        const name = document.createElement("span");
+        name.className = "name";
+        name.textContent = button.name;
+
+        const arrow = document.createElement("span");
+        arrow.className = "arrow";
+        arrow.textContent = "↗";
+
+        bottom.append(name,arrow);
+
+        card.append(top,bottom);
+        grid.appendChild(card);
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
